@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO & Meta (Preservados) -->
+    <title>Evia Sports - Academia de Artes Marciales Mixtas</title>
+    <meta name="description"
+        content="Academia de artes marciales mixtas en Coatzacoalcos, Veracruz. Clases de MMA, Kickboxing y Grappling." />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626', // red-600 exacto del código React
+                        dark: '#000000',    // Fondo negro puro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: white;
+        }
+
+        /* Transiciones suaves para el carrusel de fondo */
+        .hero-slide {
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white antialiased">
+
+    <!-- 1. HEADER CORREGIDO -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm border-b border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Principal -->
+                <div class="flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="http://imgfz.com/i/hNcRVFB.png" alt="Evia Sports" class="h-12 w-auto">
+                </div>
+
+                <!-- Logos Partners (Desktop) - Sin escala de grises, idéntico a React -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <img src="https://imgfz.com/i/MfjA95r.png" alt="Logo 1" class="h-11 w-auto">
+                    <img src="http://imgfz.com/i/AM7bjTU.png" alt="Logo 2" class="h-14 w-auto">
+                    <img src="http://imgfz.com/i/C7UfRHa.png" alt="Logo 3" class="h-11 w-auto">
+                    <img src="http://imgfz.com/i/ykjNEPU.png" alt="Logo 4" class="h-11 w-auto">
+                </div>
+
+                <!-- Nav Desktop - Estilo idéntico a React (Sin botones, texto normal) -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#inicio"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Inicio</a>
+                    <a href="#sobre-nosotros"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Nosotros</a>
+                    <a href="#clases"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Clases</a>
+                    <a href="#horarios"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Horarios</a>
+                    <a href="#instalaciones"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Instalaciones</a>
+                    <a href="#contacto"
+                        class="text-white hover:text-primary transition-colors duration-300 font-semibold">Contacto</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 flex items-center justify-center text-white hover:text-primary cursor-pointer">
+                    <i class="ri-menu-line text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-900 border-t border-gray-800">
+            <div class="px-4 py-6 space-y-4">
+                <!-- Logos Mobile -->
+                <div class="flex items-center justify-center space-x-4 mb-6 pb-6 border-b border-gray-800">
+                    <img src="https://imgfz.com/i/MfjA95r.png" class="h-6 w-auto">
+                    <img src="http://imgfz.com/i/AM7bjTU.png" class="h-7 w-auto">
+                    <img src="http://imgfz.com/i/C7UfRHa.png" class="h-6 w-auto">
+                </div>
+                <a href="#inicio" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Inicio</a>
+                <a href="#sobre-nosotros" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Nosotros</a>
+                <a href="#clases" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Clases</a>
+                <a href="#horarios" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Horarios</a>
+                <a href="#instalaciones" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Instalaciones</a>
+                <a href="#contacto" onclick="toggleMenu()"
+                    class="block text-lg font-medium text-white hover:text-primary">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Carousel) -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Slides -->
+        <div id="hero-slider" class="absolute inset-0">
+            <div class="hero-slide active" style="background-image: url('http://imgfz.com/i/OFd6DHq.jpeg')"></div>
+            <div class="hero-slide" style="background-image: url('http://imgfz.com/i/jq8hkQb.jpeg')"></div>
+            <div class="hero-slide" style="background-image: url('http://imgfz.com/i/MFozqBs.jpeg')"></div>
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4 mt-16">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight tracking-tight uppercase">
+                EVIA <span class="text-primary">SPORTS</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 font-light">
+                Más que una academia, una familia de campeones.
+            </p>
+            <a href="#contacto"
+                class="inline-block bg-primary hover:bg-red-700 text-white px-8 py-4 text-xl font-bold transition-all duration-300 uppercase tracking-widest hover:scale-105 shadow-lg shadow-red-900/50">
+                Toma tu clase muestra
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. SOBRE NOSOTROS -->
+    <section id="sobre-nosotros" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="space-y-10">
+                    <h2 class="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">Sobre Nosotros
+                    </h2>
+
+                    <p class="text-gray-300 text-lg leading-relaxed border-l-4 border-primary pl-6">
+                        EVIA Sports es una academia de artes marciales mixtas, ubicada en el centro de Coatzacoalcos.
+                        Nos comprometemos a proporcionar un ambiente seguro, inclusivo y de alto rendimiento.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-black/50 p-6 rounded-lg border border-gray-800">
+                            <h3 class="text-xl font-bold text-primary mb-3 uppercase">Nuestra Misión</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Promover la disciplina, el respeto y la
+                                auto-superación. Formar campeones dentro y fuera del tatami.</p>
+                        </div>
+                        <div class="bg-black/50 p-6 rounded-lg border border-gray-800">
+                            <h3 class="text-xl font-bold text-primary mb-3 uppercase">Nuestra Visión</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Ser la academia líder a nivel regional,
+                                reconocida por la excelencia y el impacto positivo en la comunidad.</p>
+                        </div>
+                    </div>
+
+                    <!-- Equipo -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6 border-b border-gray-800 pb-2 inline-block">
+                            Nuestro Liderazgo</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center bg-gray-800/50 p-4 rounded-lg">
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="ri-medal-line text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-lg">Roque Ruiz Palacio</p>
+                                    <p class="text-gray-400 text-sm uppercase tracking-wider">Director Técnico</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-800/50 p-4 rounded-lg">
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="ri-user-star-line text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-lg">Eduardo Ibarra Alfaro</p>
+                                    <p class="text-gray-400 text-sm uppercase tracking-wider">Director General</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-800/50 p-4 rounded-lg">
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="ri-medal-line text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-lg">Cesar Ocampo Díaz</p>
+                                    <p class="text-gray-400 text-sm uppercase tracking-wider">Coach</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-800/50 p-4 rounded-lg">
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="ri-medal-line text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-lg">Hina Ortiz Salinas</p>
+                                    <p class="text-gray-400 text-sm uppercase tracking-wider">Coach</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-gray-800/50 p-4 rounded-lg">
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="ri-medal-line text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-lg">Magda Ivonne Montejo Ambrocio</p>
+                                    <p class="text-gray-400 text-sm uppercase tracking-wider">Coach</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative sticky top-24">
+                    <div class="absolute -inset-2 bg-primary opacity-20 blur-xl rounded-lg"></div>
+                    <img src="http://imgfz.com/i/dcMh6AX.jpeg" alt="Equipo Evia"
+                        class="relative w-full rounded-lg shadow-2xl border border-gray-800 grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CLASES -->
+    <section id="clases" class="py-24 bg-black">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-16 uppercase tracking-tighter">Nuestras <span
+                    class="text-primary">Clases</span></h2>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- MMA -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-[4/5]">
+                        <img src="http://imgfz.com/i/EuQOyH8.jpeg" alt="MMA"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                                MMA</h3>
+                            <p class="text-gray-400 text-sm">Artes Marciales Mixtas</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kickboxing -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-[4/5]">
+                        <img src="http://imgfz.com/i/XPeMoUA.jpeg" alt="Kickboxing"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                                Kickboxing</h3>
+                            <p class="text-gray-400 text-sm">Striking & Cardio</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Judo -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-[4/5]">
+                        <img src="http://imgfz.com/i/dmzre6F.jpeg" alt="Judo"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                                Judo</h3>
+                            <p class="text-gray-400 text-sm">Vía de la Gentileza</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Grappling -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-[4/5]">
+                        <img src="https://i.ibb.co/qLV39THN/galeria2.jpg" alt="Grappling"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                                Grappling</h3>
+                            <p class="text-gray-400 text-sm">Lucha & Sumisiones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERÍA (Lightbox JS) -->
+    <section id="galeria" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-16 uppercase tracking-tighter">Galería</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4" id="gallery-grid">
+                <!-- Se llenará dinámicamente por lotes -->
+            </div>
+            <div id="gallery-controls" class="mt-10 text-center">
+                <p id="gallery-status" class="text-gray-400 text-sm mb-4"></p>
+                <button id="load-more-gallery" onclick="loadMoreGallery()"
+                    class="px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider rounded-lg transition-all duration-300 shadow-lg hover:shadow-primary/30 inline-flex items-center gap-2">
+                    <span>Cargar más fotos</span>
+                    <i class="ri-arrow-down-s-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Galería -->
+    <div id="gallery-modal"
+        class="fixed inset-0 bg-black/95 z-[60] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-white hover:text-primary transition-colors">
+            <i class="ri-close-line text-4xl"></i>
+        </button>
+        <button onclick="changeImage(-1)"
+            class="absolute left-4 md:left-8 text-white hover:text-primary transition-colors p-2">
+            <i class="ri-arrow-left-s-line text-4xl"></i>
+        </button>
+        <img id="modal-image" src="" alt="Zoom" class="max-h-[85vh] max-w-full object-contain rounded-lg shadow-2xl">
+        <button onclick="changeImage(1)"
+            class="absolute right-4 md:right-8 text-white hover:text-primary transition-colors p-2">
+            <i class="ri-arrow-right-s-line text-4xl"></i>
+        </button>
+        <div id="modal-counter"
+            class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-gray-400 text-sm font-mono bg-black/50 px-3 py-1 rounded-full">
+        </div>
+    </div>
+
+    <!-- 6. INSTALACIONES -->
+    <section id="instalaciones" class="py-24 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-8 text-white uppercase">Nuestras Instalaciones</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                        Contamos con instalaciones de primer nivel, diseñadas específicamente para el entrenamiento
+                        profesional de MMA. Jaula reglamentaria, tatami de alta densidad y área de acondicionamiento.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-gray-300"><i
+                                class="ri-check-double-line text-primary mr-3 text-xl"></i> Jaula de MMA Profesional
+                        </li>
+                        <li class="flex items-center text-gray-300"><i
+                                class="ri-check-double-line text-primary mr-3 text-xl"></i> Mats de grappling Premium
+                        </li>
+                        <li class="flex items-center text-gray-300"><i
+                                class="ri-check-double-line text-primary mr-3 text-xl"></i> Zona de Sacos y Golpeo</li>
+                    </ul>
+                </div>
+
+                <div class="relative group">
+                    <div class="overflow-hidden rounded-lg border border-gray-800 relative h-96">
+                        <img id="facility-img" src="http://imgfz.com/i/TyConBk.jpeg"
+                            class="w-full h-full object-cover transition-all duration-500">
+                        <!-- Navigation Arrows -->
+                        <div
+                            class="absolute inset-0 flex justify-between items-center px-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="toggleFacility()"
+                                class="bg-black/50 p-2 rounded-full hover:bg-primary text-white"><i
+                                    class="ri-arrow-left-s-line text-xl"></i></button>
+                            <button onclick="toggleFacility()"
+                                class="bg-black/50 p-2 rounded-full hover:bg-primary text-white"><i
+                                    class="ri-arrow-right-s-line text-xl"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. HORARIOS -->
+    <section id="horarios" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-16 text-white uppercase tracking-tighter">Horarios
+                de Entrenamiento</h2>
+
+            <div class="max-w-6xl mx-auto overflow-x-auto rounded-lg border border-gray-800 shadow-2xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Horario</th>
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Lunes</th>
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Martes</th>
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Miércoles</th>
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Jueves</th>
+                            <th class="p-4 font-bold uppercase text-sm tracking-wider">Viernes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800 bg-black">
+                        <!-- 7-8 AM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">7:00 - 8:00 AM</td>
+                            <td class="p-4 text-gray-300 text-center text-xs uppercase font-medium bg-gray-900/30"
+                                colspan="5">
+                                Grupo Mixto - Respiración y Drenaje Linfático
+                            </td>
+                        </tr>
+                        <!-- 8-9 AM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">8:00 - 9:00 AM</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">Kickboxing</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                        </tr>
+                        <!-- 9-10 AM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">9:00 - 10:00 AM</td>
+                            <td class="p-4 text-gray-300 text-center text-sm uppercase font-medium bg-gray-900/30"
+                                colspan="5">
+                                Kickboxing For Women
+                            </td>
+                        </tr>
+
+                        <!-- 4-5 PM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">4:00 - 5:00 PM</td>
+                            <td class="p-4 text-gray-300 text-center text-sm uppercase font-medium bg-gray-900/30"
+                                colspan="5">
+                                Judo
+                            </td>
+                        </tr>
+                        <!-- 5-6 PM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">5:00 - 6:00 PM</td>
+                            <td class="p-4 text-gray-300 text-sm">MMA Kids</td>
+                            <td class="p-4 text-gray-300 text-sm">Grap. Kids</td>
+                            <td class="p-4 text-gray-300 text-sm">kickboxing kids</td>
+                            <td class="p-4 text-gray-300 text-sm">Grap. Kids</td>
+                            <td class="p-4 text-gray-300 text-sm">MMA Kids</td>
+                        </tr>
+                        <!-- 6-7 PM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">6:00 - 7:00 PM</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">Kickboxing</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                        </tr>
+                        <!-- 7-8 PM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">7:00 - 8:00 PM</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">Kickboxing</td>
+                            <td class="p-4 text-gray-300">Grappling</td>
+                            <td class="p-4 text-gray-300">MMA</td>
+                        </tr>
+                        <!-- 8-9 PM -->
+                        <tr class="hover:bg-gray-900/50 transition-colors">
+                            <td class="p-4 font-bold text-primary">8:00 - 9:00 PM</td>
+                            <td class="p-4 text-gray-300 text-center text-sm uppercase font-medium bg-gray-900/30"
+                                colspan="5">
+                                Box
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sábado y Domingo -->
+            <div class="max-w-6xl mx-auto mt-8 space-y-4">
+                <div class="bg-black border border-gray-800 rounded-lg overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-primary px-8 py-6 flex items-center justify-center md:w-48">
+                        <h3 class="text-2xl font-black text-white uppercase">Sábados</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex justify-between items-center">
+                        <span class="text-gray-300 font-medium">Equipo de Peleadores (Competencia)</span>
+                        <span class="text-white font-bold text-xl">9:00 - 11:00 AM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACTO (Form to WhatsApp) -->
+    <section id="contacto" class="py-24 bg-black relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary opacity-10 blur-[100px] rounded-full"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary opacity-10 blur-[100px] rounded-full"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-6 text-white uppercase tracking-tighter">Toma tu
+                clase <span class="text-primary">Muestra</span></h2>
+            <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto">Regístrate ahora y vive la experiencia Evia
+                Sports. La primera clase va por nuestra cuenta.</p>
+
+            <div class="max-w-2xl mx-auto bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-2xl">
+                <form id="contactForm" onsubmit="sendToWhatsapp(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Nombre
+                                Completo</label>
+                            <input type="text" id="nombre" required
+                                class="w-full bg-black border border-gray-800 text-white px-4 py-3 rounded focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Teléfono</label>
+                            <input type="tel" id="telefono" required
+                                class="w-full bg-black border border-gray-800 text-white px-4 py-3 rounded focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Correo
+                            Electrónico</label>
+                        <input type="email" id="email" required
+                            class="w-full bg-black border border-gray-800 text-white px-4 py-3 rounded focus:outline-none focus:border-primary transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Comentario
+                            (Opcional)</label>
+                        <textarea id="comentario" rows="3"
+                            class="w-full bg-black border border-gray-800 text-white px-4 py-3 rounded focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-red-700 text-white font-black py-4 rounded text-lg uppercase tracking-widest transition-all hover:shadow-lg hover:shadow-red-900/40 flex items-center justify-center gap-2">
+                        <i class="ri-whatsapp-line text-2xl"></i> Solicitar por WhatsApp
+                    </button>
+                    <p class="text-xs text-center text-gray-500 mt-4">Al enviar, serás redirigido a WhatsApp para
+                        confirmar tu solicitud.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-gray-900 border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-3 gap-12 mb-12">
+                <!-- Info -->
+                <div class="space-y-6">
+                    <img src="http://imgfz.com/i/hNcRVFB.png" alt="Evia Logo" class="h-16 w-auto opacity-80">
+                    <div class="text-gray-400 text-sm space-y-2">
+                        <p class="flex items-start gap-2"><i class="ri-map-pin-line text-primary mt-1"></i> Calle Madero
+                            804<br>A un lado del Gimnasio 20 de noviembre<br>Coatzacoalcos, Veracruz, México</p>
+                        <p class="flex items-center gap-2"><i class="ri-whatsapp-line text-primary"></i> 921 15 170 22
+                        </p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/EviaSportsmx" target="_blank"
+                            class="w-10 h-10 bg-black rounded flex items-center justify-center hover:bg-primary text-white transition-colors"><i
+                                class="ri-facebook-fill"></i></a>
+                        <a href="https://www.instagram.com/eviasportsmx/" target="_blank"
+                            class="w-10 h-10 bg-black rounded flex items-center justify-center hover:bg-primary text-white transition-colors"><i
+                                class="ri-instagram-line"></i></a>
+                        <a href="https://www.tiktok.com/@eviasportsmx" target="_blank"
+                            class="w-10 h-10 bg-black rounded flex items-center justify-center hover:bg-primary text-white transition-colors"><i
+                                class="ri-tiktok-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Mapa del Sitio</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#inicio" class="hover:text-primary transition-colors">Inicio</a></li>
+                        <li><a href="#sobre-nosotros" class="hover:text-primary transition-colors">Nosotros</a></li>
+                        <li><a href="#clases" class="hover:text-primary transition-colors">Clases</a></li>
+                        <li><a href="#horarios" class="hover:text-primary transition-colors">Horarios</a></li>
+                        <li><a href="#instalaciones" class="hover:text-primary transition-colors">Instalaciones</a></li>
+                        <li><a href="#contacto" class="hover:text-primary transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Servicios -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Servicios</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li>Entrenamiento Personal</li>
+                        <li>Clases Grupales</li>
+                        <li>Competencias</li>
+                        <li>Seminarios</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <a href="https://pixmedia.agency" target="_blank"
+                    class="inline-block opacity-50 hover:opacity-100 transition-opacity">
+                    <!-- Imagen corregida a 290x13 px con clases arbitrarias de Tailwind -->
+                    <img src="http://imgfz.com/i/pexORjF.png" alt="Powered by PixMedia"
+                        class="w-[290px] h-[13px] mx-auto object-contain">
+                </a>
+                <p class="text-gray-600 text-xs mt-4">&copy; 2026 Evia Sports. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE NEGOCIO (Vanilla JS optimizado) -->
+    <script>
+        // --- 1. Hero Carousel Logic ---
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        setInterval(() => {
+            heroSlides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % heroSlides.length;
+            heroSlides[currentSlide].classList.add('active');
+        }, 3500); // 3.5 segundos como en React
+
+        // --- 2. Gallery Logic (Priority Order + Progressive Batch Load + Modal) ---
+        const galleryImages = [
+            // Nuevas fotografías (Prioridad)
+            'http://imgfz.com/i/5YGhf7u.jpeg',
+            'http://imgfz.com/i/a1jOxTn.jpeg',
+            'http://imgfz.com/i/b0PJD6G.jpeg',
+            'http://imgfz.com/i/dVi7jSU.jpeg',
+            'http://imgfz.com/i/DvtuzhY.jpeg',
+            'http://imgfz.com/i/GwS5sCP.jpeg',
+            'http://imgfz.com/i/IMvJrs8.jpeg',
+            'http://imgfz.com/i/m7SI2AR.jpeg',
+            'http://imgfz.com/i/o01nvw7.jpeg',
+            'http://imgfz.com/i/OvlFm1Y.jpeg',
+            'http://imgfz.com/i/Q1sn5G2.jpeg',
+            'http://imgfz.com/i/vuZNae6.jpeg',
+            'http://imgfz.com/i/WliGtF7.jpeg',
+            'http://imgfz.com/i/YBOQz5C.jpeg',
+            'http://imgfz.com/i/yxcwRtI.jpeg',
+            'http://imgfz.com/i/ZoS0J7F.jpeg',
+
+            // Fotografías anteriores
+            'http://imgfz.com/i/peC89zQ.jpeg',
+            'http://imgfz.com/i/IjxBkRA.jpeg',
+            'http://imgfz.com/i/GMv7DLj.jpeg',
+            'http://imgfz.com/i/THZ8IuS.jpeg',
+            'http://imgfz.com/i/6WXdhz7.jpeg',
+            'http://imgfz.com/i/fyTkGMK.jpeg',
+            'http://imgfz.com/i/LJjsyPu.jpeg',
+            'http://imgfz.com/i/sMgkAz1.jpeg',
+            'http://imgfz.com/i/QHAxKiJ.jpeg',
+            'http://imgfz.com/i/cV2ni8J.jpeg',
+            'http://imgfz.com/i/WPp0btB.jpeg',
+            'http://imgfz.com/i/0Zq5FPI.jpeg',
+            'http://imgfz.com/i/dutv2pi.jpeg',
+            'http://imgfz.com/i/1of923T.jpeg',
+            'http://imgfz.com/i/jTO2Lli.jpeg',
+            'http://imgfz.com/i/M3Koul7.jpeg',
+            'http://imgfz.com/i/ojeVZS8.jpeg',
+            'http://imgfz.com/i/KpmrnuC.jpeg',
+            'http://imgfz.com/i/HxQTMnS.jpeg',
+            'http://imgfz.com/i/x9KmZH3.jpeg',
+            'http://imgfz.com/i/QZp7MlC.jpeg',
+            'http://imgfz.com/i/XdqAEZ0.jpeg',
+            'http://imgfz.com/i/VgeQ7OB.jpeg',
+            'http://imgfz.com/i/pM29du4.jpeg',
+            'http://imgfz.com/i/z3okaPL.jpeg',
+            'http://imgfz.com/i/0dzTQnC.jpeg',
+            'https://imgfz.com/i/thumbnail/NGMroZY.jpeg',
+            'https://imgfz.com/i/thumbnail/hpHi1Mb.jpeg',
+            'https://imgfz.com/i/thumbnail/xd7IiBs.jpeg',
+            'https://imgfz.com/i/thumbnail/k147Ecg.jpeg',
+            'https://imgfz.com/i/thumbnail/lvHpDnM.jpeg',
+            'https://imgfz.com/i/thumbnail/4Tr05LU.jpeg',
+            'https://imgfz.com/i/thumbnail/LFpoiwt.jpeg',
+            'https://imgfz.com/i/thumbnail/8uIsqwx.jpeg',
+            'https://imgfz.com/i/thumbnail/19qKprX.jpeg'
+        ];
+
+        const galleryContainer = document.getElementById('gallery-grid');
+        const galleryStatus = document.getElementById('gallery-status');
+        const loadMoreBtn = document.getElementById('load-more-gallery');
+        const modal = document.getElementById('gallery-modal');
+        const modalImg = document.getElementById('modal-image');
+        const modalCounter = document.getElementById('modal-counter');
+        let currentModalIndex = 0;
+
+        const BATCH_SIZE = 9;
+        let loadedCount = 0;
+
+        // Intersection Observer para lazy loading progresivo
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.onload = () => {
+                        img.classList.remove('opacity-0');
+                        img.classList.add('opacity-80');
+                        img.parentElement.classList.remove('animate-pulse');
+                    };
+                    obs.unobserve(img);
+                }
+            });
+        }, { rootMargin: '50px' });
+
+        function loadMoreGallery() {
+            const nextBatch = galleryImages.slice(loadedCount, loadedCount + BATCH_SIZE);
+            nextBatch.forEach((src, offset) => {
+                const index = loadedCount + offset;
+                const div = document.createElement('div');
+                div.className = "relative overflow-hidden group cursor-pointer aspect-square rounded-lg bg-gray-800 animate-pulse";
+                div.innerHTML = `
+                    <img data-src="${src}" alt="Galería Evia Sports ${index + 1}" class="lazy-image w-full h-full object-cover group-hover:scale-110 transition-all duration-700 opacity-0 group-hover:opacity-100" loading="lazy">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+                        <i class="ri-zoom-in-line text-white text-3xl"></i>
+                    </div>
+                `;
+                div.onclick = () => openModal(index);
+                galleryContainer.appendChild(div);
+                observer.observe(div.querySelector('.lazy-image'));
+            });
+
+            loadedCount += nextBatch.length;
+            galleryStatus.innerText = `Mostrando ${loadedCount} de ${galleryImages.length} fotos`;
+
+            if (loadedCount >= galleryImages.length) {
+                loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        // Cargar primer lote inicial
+        loadMoreGallery();
+
+        function openModal(index) {
+            currentModalIndex = index;
+            updateModalImage();
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevenir scroll
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeImage(direction) {
+            currentModalIndex = (currentModalIndex + direction + galleryImages.length) % galleryImages.length;
+            updateModalImage();
+        }
+
+        function updateModalImage() {
+            modalImg.src = galleryImages[currentModalIndex];
+            modalCounter.innerText = `${currentModalIndex + 1} / ${galleryImages.length}`;
+        }
+
+        // --- 3. Facilities Carousel Logic ---
+        const facilityImages = ['http://imgfz.com/i/TyConBk.jpeg', 'http://imgfz.com/i/u427vk9.jpeg', 'http://imgfz.com/i/8sIaQgn.jpeg'];
+        let currentFacility = 0;
+        const facImgElement = document.getElementById('facility-img');
+
+        function toggleFacility() {
+            currentFacility = (currentFacility + 1) % facilityImages.length;
+            facImgElement.style.opacity = '0'; // Fade out simple
+            setTimeout(() => {
+                facImgElement.src = facilityImages[currentFacility];
+                facImgElement.style.opacity = '1';
+            }, 300);
+        }
+
+        setInterval(() => {
+            toggleFacility();
+        }, 3000);
+
+        // --- 4. WhatsApp Form Logic ---
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const comentario = document.getElementById('comentario').value || 'Sin comentarios adicionales';
+
+            const message = `Hola! Me interesa tomar una clase muestra en Evia Sports.
+
+*Datos de contacto:*
+Nombre: ${nombre}
+Email: ${email}
+Teléfono: ${telefono}
+
+*Comentario:*
+${comentario}
+
+¡Gracias!`;
+
+            const url = `https://wa.me/5219211517022?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+
+            // Feedback visual simple
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="ri-check-line text-2xl"></i> ¡Enviado!';
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-green-600');
+                e.target.reset();
+            }, 3000);
+        }
+
+        // --- 5. Mobile Menu Toggle ---
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('ri-menu-line');
+                icon.classList.add('ri-close-line');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('ri-close-line');
+                icon.classList.add('ri-menu-line');
+            }
+        }
+    </script>
+</body>
+
+</html>
